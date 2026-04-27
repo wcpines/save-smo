@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Save SMO Airport — Keep Santa Monica Airport Open</title>
+<meta name="description" content="Why the Santa Monica Airport (SMO) should remain open. 67% of voters agree. The airport pays for itself, predates every resident, and has a 100-year aviation legacy.">
+<meta property="og:title" content="Save SMO Airport">
+<meta property="og:description" content="Why the Santa Monica Airport should remain open. The case from a neighbor.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛩️</text></svg>">
+<style>
+  :root{
+    --ink:#0e1726;
+    --ink-soft:#2c3a52;
+    --paper:#fbf9f4;
+    --paper-2:#f3eee2;
+    --rule:#dcd4bf;
+    --accent:#0a4f7a;       /* aviation navy */
+    --accent-2:#c8932a;     /* warm amber */
+    --accent-soft:#e8f0f6;
+    --danger:#a32826;
+    --max:1180px;
+    --measure:66ch;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Liberation Sans",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-underline-offset:2px}
+  a:hover{color:var(--accent-2)}
+  /* ── top bar ───────────────────────────────── */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,249,244,.92);
+    backdrop-filter:saturate(140%) blur(6px);
+    border-bottom:1px solid var(--rule);
+  }
+  .topbar-inner{
+    max-width:var(--max);margin:0 auto;
+    padding:.75rem 1.25rem;
+    display:flex;align-items:center;gap:1rem;
+  }
+  .brand{font-weight:700;letter-spacing:.01em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.5rem}
+  .brand .glyph{font-size:1.3rem;line-height:1}
+  .topbar nav{margin-left:auto;display:flex;gap:1rem;font-size:.93rem}
+  .topbar nav a{color:var(--ink-soft);text-decoration:none}
+  .topbar nav a:hover{color:var(--accent)}
+  .btn{
+    display:inline-block;padding:.55rem 1rem;border-radius:6px;
+    background:var(--accent);color:#fff;text-decoration:none;font-weight:600;
+    border:1px solid var(--accent);transition:transform .08s ease,background .15s ease;
+    font-size:.93rem;
+  }
+  .btn:hover{background:#073a5c;color:#fff}
+  .btn:active{transform:translateY(1px)}
+  .btn.alt{background:transparent;color:var(--accent)}
+  .btn.alt:hover{background:var(--accent-soft);color:var(--accent)}
+  .btn.amber{background:var(--accent-2);border-color:var(--accent-2)}
+  .btn.amber:hover{background:#a87a1c;color:#fff}
+
+  /* ── hero ──────────────────────────────────── */
+  .hero{
+    background:linear-gradient(180deg,#eef4f8 0%,var(--paper) 100%);
+    border-bottom:1px solid var(--rule);
+  }
+  .hero-inner{
+    max-width:var(--max);margin:0 auto;
+    padding:3.5rem 1.25rem 2.5rem;
+    display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:3rem;align-items:start;
+  }
+  @media (max-width:880px){.hero-inner{grid-template-columns:1fr;gap:2rem;padding:2.5rem 1.25rem 2rem}}
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;
+    color:var(--accent-2);font-weight:700;margin:0 0 .75rem;
+  }
+  h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;letter-spacing:-.01em;
+    margin:0 0 1rem;color:var(--ink);
+  }
+  .lede{font-size:1.15rem;color:var(--ink-soft);margin:0 0 1.5rem;max-width:42ch}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.75rem}
+  .stats{
+    background:#fff;border:1px solid var(--rule);border-radius:8px;
+    padding:1.25rem 1.5rem;display:grid;gap:1rem;
+    box-shadow:0 1px 0 rgba(0,0,0,.02),0 8px 24px rgba(10,79,122,.06);
+  }
+  .stat{display:flex;align-items:baseline;gap:.75rem;border-bottom:1px dashed var(--rule);padding-bottom:.85rem}
+  .stat:last-child{border:0;padding-bottom:0}
+  .stat .num{
+    font-family:Georgia,serif;font-size:1.9rem;line-height:1;
+    color:var(--accent);font-weight:700;min-width:5.5ch;
+  }
+  .stat .lbl{font-size:.95rem;color:var(--ink-soft)}
+
+  /* ── layout ────────────────────────────────── */
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 1.25rem}
+  .grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:3rem;padding:2.5rem 0 4rem}
+  @media (max-width:1000px){.grid{grid-template-columns:1fr;gap:1.5rem}}
+  .toc{
+    position:sticky;top:80px;align-self:start;
+    border-left:2px solid var(--rule);padding:.25rem 0 .25rem 1rem;
+    font-size:.92rem;line-height:1.5;
+  }
+  .toc h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-soft);margin:0 0 .75rem}
+  .toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+  .toc li{counter-increment:t;margin:.4rem 0;color:var(--ink-soft)}
+  .toc li::before{content:counter(t,decimal-leading-zero) " · ";color:var(--accent-2);font-variant-numeric:tabular-nums}
+  .toc a{color:var(--ink-soft);text-decoration:none}
+  .toc a:hover,.toc a.active{color:var(--accent)}
+  @media (max-width:1000px){.toc{position:static;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.25rem;background:#fff}}
+
+  article{max-width:var(--measure)}
+  article h2{
+    font-family:Georgia,serif;font-size:1.7rem;line-height:1.2;letter-spacing:-.005em;
+    margin:2.5rem 0 .75rem;color:var(--ink);scroll-margin-top:84px;
+  }
+  article h2:first-child{margin-top:0}
+  article h3{font-size:1.15rem;margin:1.5rem 0 .5rem;color:var(--ink)}
+  article p{margin:0 0 1rem}
+  article ul,article ol{padding-left:1.25rem;margin:0 0 1rem}
+  article li{margin:.35rem 0}
+  article hr{border:0;border-top:1px solid var(--rule);margin:2.5rem 0}
+  article blockquote{
+    margin:1.25rem 0;padding:1rem 1.25rem;
+    background:var(--paper-2);border-left:3px solid var(--accent-2);
+    border-radius:0 6px 6px 0;color:var(--ink-soft);font-size:1rem;
+  }
+  article blockquote p{margin:0 0 .75rem}
+  article blockquote p:last-child{margin:0}
+  article strong{color:var(--ink)}
+
+  /* ── TL;DR card ────────────────────────────── */
+  .tldr{
+    background:#fff;border:1px solid var(--rule);border-radius:10px;
+    padding:1.5rem 1.75rem;margin:0 0 2.5rem;
+    box-shadow:0 1px 0 rgba(0,0,0,.02);
+  }
+  .tldr h2{margin:0 0 .75rem !important;font-size:1.1rem !important;
+    text-transform:uppercase;letter-spacing:.12em;color:var(--accent) !important;
+    font-family:inherit !important}
+  .tldr ul{list-style:none;padding:0;margin:0}
+  .tldr li{
+    padding:.5rem 0 .5rem 1.5rem;border-bottom:1px dashed var(--rule);
+    position:relative;color:var(--ink-soft);
+  }
+  .tldr li:last-child{border:0}
+  .tldr li::before{
+    content:"";position:absolute;left:0;top:1.05rem;width:.55rem;height:.55rem;
+    background:var(--accent-2);border-radius:50%;
+  }
+  .tldr li strong{color:var(--ink)}
+
+  /* ── compare card ──────────────────────────── */
+  .compare{
+    display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.25rem 0 1.5rem;
+  }
+  @media (max-width:600px){.compare{grid-template-columns:1fr}}
+  .compare > div{
+    background:#fff;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.25rem;
+  }
+  .compare h4{margin:0 0 .25rem;font-size:.95rem}
+  .compare .pop{font-family:Georgia,serif;font-size:1.6rem;color:var(--accent);font-weight:700}
+  .compare .meh{font-family:Georgia,serif;font-size:1.6rem;color:var(--ink-soft);font-weight:700}
+
+  /* ── parks fact strip ─────────────────────── */
+  .factstrip{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin:1.25rem 0 1.5rem;
+  }
+  @media (max-width:700px){.factstrip{grid-template-columns:repeat(2,1fr)}}
+  .factstrip > div{
+    background:var(--paper-2);border:1px solid var(--rule);border-radius:6px;
+    padding:.75rem .9rem;text-align:center;
+  }
+  .factstrip .n{font-family:Georgia,serif;font-size:1.4rem;font-weight:700;color:var(--accent);display:block}
+  .factstrip .l{font-size:.82rem;color:var(--ink-soft)}
+
+  /* ── letter card ───────────────────────────── */
+  .letter{
+    background:#fff;border:2px solid var(--accent);border-radius:10px;
+    padding:1.5rem 1.75rem;position:relative;margin:1rem 0 1.5rem;
+  }
+  .letter::before{
+    content:"📨 Copy + edit + send";
+    position:absolute;top:-.7rem;left:1.25rem;background:var(--accent);
+    color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.08em;
+    padding:.2rem .6rem;border-radius:4px;text-transform:uppercase;
+  }
+  .letter pre{
+    white-space:pre-wrap;font-family:Georgia,serif;font-size:1rem;line-height:1.65;
+    color:var(--ink-soft);margin:0;
+  }
+  .letter .copy{margin-top:1rem}
+
+  /* ── one-way door callout ──────────────────── */
+  .door{
+    background:linear-gradient(135deg,#fff7e0 0%,#fdecc8 100%);
+    border:1px solid var(--accent-2);border-radius:10px;
+    padding:1.25rem 1.5rem;margin:1.5rem 0;
+  }
+  .door strong{color:#7a5a10}
+
+  /* ── footer ───────────────────────────────── */
+  footer{
+    border-top:1px solid var(--rule);background:var(--paper-2);
+    padding:2rem 1.25rem;color:var(--ink-soft);font-size:.92rem;
+  }
+  footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:baseline}
+  footer a{color:var(--accent)}
+
+  /* ── small utilities ──────────────────────── */
+  .muted{color:var(--ink-soft)}
+  .big-quote{font-family:Georgia,serif;font-size:1.15rem;line-height:1.55}
+  .anchor-target{scroll-margin-top:84px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand"><span class="glyph">🛩️</span> Save SMO</a>
+    <nav>
+      <a href="#why">Why</a>
+      <a href="#parks">Parks</a>
+      <a href="#money">Money</a>
+      <a href="#future">Future</a>
+      <a href="#history">History</a>
+      <a href="#action">Take Action</a>
+    </nav>
+    <a class="btn amber" href="#action">Write the Council</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow">Santa Monica · Est. 1923</p>
+      <h1>Keep Santa Monica Airport open. The neighbors agree.</h1>
+      <p class="lede">SMO has flown for over a century, pays for itself, and 67% of voters want it preserved. Closing it is a one-way door — and the "park" plan quietly includes housing.</p>
+      <div class="cta-row">
+        <a class="btn amber" href="#action">Write the Council</a>
+        <a class="btn alt" href="#why">Read the case</a>
+      </div>
+    </div>
+    <aside class="stats" aria-label="Quick stats">
+      <div class="stat"><span class="num">67%</span><span class="lbl">of Santa Monica voters want SMO kept open</span></div>
+      <div class="stat"><span class="num">$20M</span><span class="lbl">annual revenue — zero taxpayer subsidy</span></div>
+      <div class="stat"><span class="num">103</span><span class="lbl">years of aviation history at this field</span></div>
+      <div class="stat"><span class="num">380+</span><span class="lbl">acres of existing public park &amp; beach space nearby</span></div>
+    </aside>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="grid">
+
+    <aside class="toc" aria-label="Table of contents">
+      <h4>The Case</h4>
+      <ol>
+        <li><a href="#why">Voters want it</a></li>
+        <li><a href="#predates">It predates everyone</a></li>
+        <li><a href="#unique">A unique benefit</a></li>
+        <li><a href="#unequal">Unequal impact</a></li>
+        <li><a href="#parks">Parks already abundant</a></li>
+        <li><a href="#civic">Civic Auditorium</a></li>
+        <li><a href="#money">Fiscally irresponsible</a></li>
+        <li><a href="#future">Future opportunities</a></li>
+        <li><a href="#history">Historical significance</a></li>
+        <li><a href="#compromise">How to compromise</a></li>
+        <li><a href="#oneway">One-way door</a></li>
+        <li><a href="#scope">Scope creep: housing</a></li>
+        <li><a href="#action">Take action</a></li>
+      </ol>
+    </aside>
+
+    <article>
+
+      <div class="tldr" id="tldr">
+        <h2>Why this matters</h2>
+        <ul>
+          <li><strong>67% of Santa Monica voters</strong> want SMO kept open in some form. Only 25% want full closure.</li>
+          <li><strong>The airport predates every current resident.</strong> Nobody moved in unaware — it has been here since 1923.</li>
+          <li><strong>Parks are already abundant.</strong> Clover, Airport Park, 250 acres of beach, and 130+ acres across 32 city parks.</li>
+          <li><strong>The city already mismanages</strong> Tongva, Palisades, and Reed Parks — daily felony calls, no rules enforcement.</li>
+          <li><strong>SMO is self-funded.</strong> ~$20M/year, zero subsidy. Conversion would cost hundreds of millions.</li>
+          <li><strong>Closure is a one-way door.</strong> EVTOL transport, aerospace jobs, and a century of aviation history vanish.</li>
+          <li><strong>Compromise exists</strong> — limit hours and aircraft size, install FAA arrestor systems. No closure required.</li>
+        </ul>
+      </div>
+
+      <h2 id="why">1. The Vast Majority of Santa Monica Wants an Operating SMO</h2>
+      <p>A recent poll showed 67% of Santa Monica voters support keeping the city's airport open in some capacity — and neither I nor anyone in my immediate SMO-loving circle was polled.</p>
+      <blockquote>
+        <p class="big-quote">The results are clear and consistent. <strong>Sixty-seven percent of Santa Monica voters want to keep the airport open</strong> in a limited way, compared to just 25% who want it closed. That support holds across every part of the city and every demographic group, including among voters who live within a mile of the airport.</p>
+        <p>As the city continues conversations about the airport's future, it's essential to recognize how strongly voters value the airport as part of Santa Monica.</p>
+      </blockquote>
+
+      <h3>Family Day vs. "Great Park Coalition" Day</h3>
+      <div class="compare">
+        <div>
+          <h4>SMO Family Day</h4>
+          <p class="pop">Hundreds in attendance</p>
+          <p class="muted">Families pulled in from across the region for an afternoon with aviation up close.</p>
+        </div>
+        <div>
+          <h4>Great Park Coalition Day</h4>
+          <p class="meh">A couple dozen</p>
+          <p class="muted">Sparse turnout, sparse applause. The video proves the point: existing parks already accommodate these activities.</p>
+        </div>
+      </div>
+
+      <hr>
+
+      <h2 id="predates">2. The Airport Predates Every Resident</h2>
+      <p>SMO opened in 1923. There are zero current Santa Monica residents who didn't know the airport pre-existed them. Every resident chose to live in a place where this airport exists.</p>
+      <p>Disliking proximity to a small-plane airport is your right — and most cities don't have one. You're free to move to any of them.</p>
+
+      <hr>
+
+      <h2 id="unique">3. A Unique, Irreplaceable, Inspiring Community Benefit</h2>
+      <p>The recent Family Day pulled families from Santa Monica and beyond to experience flight up close. What alternative gives kids the same exposure to aviation, the freedom of flying, and the inspiration of seeing it firsthand?</p>
+      <p class="muted">Watch: Rise SaMo's SMO Family Day — March 28, 2026 (<a href="https://www.instagram.com/reels/DWb9YB5Cgg1/">video</a>).</p>
+
+      <hr>
+
+      <h2 id="unequal">4. Unequal Impact</h2>
+      <p>A neighborhood park benefits the neighbors. That's true here, and true of every other park in Santa Monica — they pull locals.</p>
+      <p>The airport is different. It draws visitors from across the region who spend money, take lessons, attend events. <strong>Replacing a regional asset with a local amenity is a downgrade for the city's role and revenue,</strong> dressed up as an upgrade for the immediate block.</p>
+
+      <hr>
+
+      <h2 id="parks">5. Parks Are Already Sufficient — and Mismanaged</h2>
+
+      <h3>Two great parks already in the neighborhood</h3>
+      <div class="factstrip">
+        <div><span class="n">17.9 ac</span><span class="l">Clover Park</span></div>
+        <div><span class="n">8.3 ac</span><span class="l">Airport Park</span></div>
+        <div><span class="n">~250 ac</span><span class="l">Santa Monica Beach</span></div>
+        <div><span class="n">130+ ac</span><span class="l">across 32 city parks</span></div>
+      </div>
+
+      <p><strong>Clover Park (17.9 acres):</strong> two playgrounds, lighted sports fields (soccer, baseball, softball), tennis courts, sand volleyball, paved walking/jogging path, 15-station par fitness course, picnic tables, BBQ grills, restrooms, 95 off-street parking spaces. Wide-open grass, a toddler playground, and a separate playground for older kids.</p>
+
+      <p><strong>Airport Park (8.3 acres):</strong> a large soccer field subdivided for multiple simultaneous games, a picnic area, walking loop, fitness equipment, and a dog run.</p>
+
+      <h3>A VERY large park already exists</h3>
+      <p>Santa Monica Beach is nearly 250 acres of public space. The city also operates 130+ acres across 32 parks.</p>
+      <p><strong>Bonus:</strong> Super Bowl LXI is coming to SoFi Stadium, and the NFL is in talks with Santa Monica to host experiential events that would leave behind a regulation-size football field on the beach north of the pier — a permanent community resource.</p>
+      <p>Parks are abundant. The airport is unique.</p>
+
+      <h3>The city already mismanages Tongva, Palisades, and Reed</h3>
+      <p>Tongva Park opened in 2013. The city spent <strong>$53M acquiring the property and another $47M to design and build</strong> the 6.2-acre park. Santa Monica Police respond to <strong>daily felony and misdemeanor calls</strong> at Tongva, Palisades, and Reed Parks — overdoses, assaults, stabbings.</p>
+      <p>The city does not enforce its own posted "No Camping" and "Hours of Use" rules. The result: ocean-view encampments for ankle-monitored offenders, transients, and addicts.</p>
+      <p><strong>If the city can't run a 6-acre park downtown, it has no business converting 200+ airport acres.</strong></p>
+
+      <hr>
+
+      <h2 id="civic">6. We Already Have an Underutilized Auditorium</h2>
+      <p>The <strong>Santa Monica Civic Auditorium</strong> at 1855 Main Street can seat 3,000 as a concert venue, 720 as a banquet hall, and up to 2,500 as a sports arena.</p>
+      <p>It has been closed since June 2013. The landmark Streamline Modern building, designed by Welton Beckett, opened in 1958 as a public gathering place for cultural and community events. Operations were suspended after the loss of redevelopment funds.</p>
+      <p><strong>The city already has the cultural anchor it needs. Reopen the Civic before building anything new.</strong></p>
+
+      <hr>
+
+      <h2 id="money">7. Fiscally Irresponsible</h2>
+      <p>SMO generates roughly <strong>$20M in gross revenue annually</strong>, all of which flows into the Airport Fund to sustain operations and maintenance. SMO receives <strong>no</strong> federal, state, or local funding — it is supported by users via landing fees.</p>
+      <p>The city has no viable funding plan for the Airport-to-Park conversion, nor a credible plan for the increased ongoing maintenance budget the conversion would require.</p>
+
+      <hr>
+
+      <h2 id="future">8. Future Missed Opportunities</h2>
+
+      <h3>Safe, quiet, traffic-beating transportation</h3>
+      <p>EVTOLs (electric vertical take-off and landing aircraft) are coming to market — quiet, safe, electric. An EVTOL operator at SMO could provide taxi service to Burbank or Newport in minutes at taxi prices. Second-order benefit: <strong>fewer cars on the 405 and 10. Less traffic, less pollution, time saved for every Angeleno.</strong></p>
+
+      <h3>Pathway to high-paying tech &amp; space jobs</h3>
+      <p>The LA area is dense with aerospace and tech companies that anchor a much larger ecosystem of restaurants, repair shops, printing, and services. Schools should feed pipelines into these jobs. SMO is a natural campus for aeronautics and robotics — encouraging investment, spawning new companies, and giving local kids a runway into the industry.</p>
+      <p>NASA recently launched <strong>NASA Force</strong>, a program to recruit American technologists to build the future of space. Santa Monica can be a pipeline.</p>
+
+      <h3>Production &amp; support jobs</h3>
+      <p>The <strong>Barker Hangar</strong>, a former airport hangar, is now a public events venue used for televised awards shows and concerts. SMO can continue functioning as a centralized event campus that creates production jobs, hires local vendors, and pulls tourists in.</p>
+
+      <hr>
+
+      <h2 id="history">9. Historical Significance</h2>
+      <p>SMO opened on <strong>April 15, 1923</strong>, making it one of the oldest airports in the United States and historically among the world's foremost general aviation airports.</p>
+      <p>Originally <strong>Clover Field</strong>, named for WWI aviator 2nd Lt. Greayer "Grubby" Clover, the airport was home to the <strong>Douglas Aircraft Company</strong>.</p>
+      <p>The first circumnavigation of the world by air — the U.S. Army's fleet of custom-built <strong>Douglas World Cruisers</strong> — took off from Clover Field on St. Patrick's Day, March 17, 1924, and returned after roughly 28,000 miles.</p>
+      <p>The first <strong>Powder Puff Derby</strong> originated at Clover Field. The field hosted Amelia Earhart, Howard Hughes, Wallace Beery, and Wiley Post.</p>
+      <p>Closing SMO erases a century of aviation history.</p>
+
+      <hr>
+
+      <h2 id="compromise">10. How To Compromise</h2>
+      <p><strong>Noise:</strong> restrict the size and operating hours of flights (excepting emergencies) so residents can sleep. The genuinely disruptive noise in the area comes from motorcyclists and car racers on the I-10 and Neilson — different problem, same neighborhood.</p>
+      <p><strong>Safety:</strong> the FAA offered the city an arrestor system in 2008. The city refused. There have been zero ground fatalities in the neighborhood around the airport in over a century, but additional safety measures are reasonable and available — accept them.</p>
+
+      <hr>
+
+      <h2 id="oneway">11. A One-Way Door</h2>
+      <div class="door">
+        <p>Decisions come in two flavors: <strong>2-way doors</strong> you can walk back through (hire the wrong person, fire them, try again), and <strong>1-way doors</strong> you cannot. <strong>Closing SMO is a 1-way door.</strong></p>
+        <p>If the airport closes and the land is rezoned, the airport is gone — permanently. The hangars, the runway, the FAA designation, the Douglas Aircraft heritage, the EVTOL future, the aerospace jobs pipeline. None of it returns.</p>
+        <p><strong>When in doubt about a 1-way door, don't walk through it.</strong></p>
+      </div>
+
+      <hr>
+
+      <h2 id="scope">12. Scope Creep: They're Trying to Turn the Park into Housing</h2>
+      <p>There is an active initiative measure to amend the city's Land Use and Circulation Element so that <strong>after all or a portion of the Santa Monica Airport is permanently closed, 75% of the land would go to parks/open space and 25% to residential and associated commercial uses.</strong></p>
+      <p>What was sold as "airport-to-park" is, on the actual ballot text, airport-to-park-and-housing. Voters deserve to evaluate that honestly.</p>
+      <ul>
+        <li><a href="https://www.santamonica.gov/media/Document%20Library/Topic%20Explainers/Elections/TITLE%20SUMMARY%20Airpot%20Land%20Use%20Housing.pdf">Title summary — Airport Land Use Housing (PDF)</a></li>
+        <li><a href="https://www.santamonica.gov/media/Document%20Library/Topic%20Explainers/Elections/Notice%20Intent%20Airport%20Land%20Use%20Housing_rev.pdf">Notice of Intent — Airport Land Use Housing (PDF)</a></li>
+      </ul>
+
+      <hr>
+
+      <h2 id="action">13. Take Action: Write the Council</h2>
+      <p>Copy the letter below, edit a sentence or two so it sounds like you, and send it to the Santa Monica City Council. Personal letters from constituents move the needle far more than form emails.</p>
+
+      <div class="letter">
+<pre id="letter-text">Dear Council Members,
+
+As someone whose daily life is directly shaped by the airport and the surrounding area, I value the activity, jobs, and services it brings to our neighborhood. We don't want an irreversible decision that can impact the local businesses and livelihoods right outside our doors.
+
+A park-only option creates enormous costs for the City at a time when Santa Monica is already facing serious budget challenges, and would likely take many years and hundreds of millions of dollars before residents like me — the ones closest to the site — see any benefit.
+
+Most importantly, a strong majority of Santa Monica voters support keeping the airport while still having park space and businesses. I hope the City will take the time to pursue balanced solutions that preserve this important community resource while adding new public space and amenities for those of us who live nearby.
+
+You can witness Santa Monica Airport Family Day here:
+https://www.instagram.com/reels/DWb9YB5Cgg1/
+
+Please listen to residents and avoid rushing toward closing the airport.
+
+Thank you for your service to our community.
+
+Sincerely,
+Ocean Park Resident</pre>
+        <div class="copy">
+          <button class="btn" type="button" id="copy-btn">Copy letter to clipboard</button>
+          <a class="btn alt" href="mailto:council@santamonica.gov?subject=Please%20Save%20SMO%20Airport">Open in email</a>
+        </div>
+      </div>
+
+      <h3>Potential ballot actions</h3>
+      <p><strong>Can we put "Measure D" (Nov 2014) back on the ballot?</strong></p>
+      <blockquote>This initiative measure would have amended the city charter to require voter approval in a citywide election before any change in the use of land at the Santa Monica Airport (SMO) to non-aviation purposes, or that closes or partially closes SMO.</blockquote>
+      <p><a href="https://ballotpedia.org/City_of_Santa_Monica_Voter_Approval_of_Airport_Development_Initiative,_Measure_D_(November_2014)">Ballotpedia — Measure D (November 2014)</a></p>
+
+      <p><strong>Remove the second part of Measure LC,</strong> which conflated two separate issues:</p>
+      <ol>
+        <li>Restricted land use at the airport.</li>
+        <li>Bestowing City Council authority to close it.</li>
+      </ol>
+      <p><a href="https://www.santamonica.gov/media/Document%20Library/Project/Future%20of%20Santa%20Monica%20Airport%20Project/Measure%20LC.pdf">City of Santa Monica — Measure LC (PDF)</a></p>
+
+      <hr>
+
+      <h2 id="citations">Citations</h2>
+      <ol>
+        <li>Snowden, Scott (February 10, 2023). "Barker Hangar's historic role in the heritage of Santa Monica Airport." <em>Santa Monica Daily Press.</em> Retrieved July 24, 2024.</li>
+        <li>"Santa Monica Airport (SMO) History." <a href="https://www.smgov.net/Departments/Airport/History.aspx">smgov.net/Departments/Airport/History.aspx</a></li>
+      </ol>
+
+    </article>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>Save SMO · A neighbor's argument · <a href="#top">Back to top</a></div>
+    <div class="muted">Built as a static page. No tracking. No ads.</div>
+  </div>
+</footer>
+
+<script>
+  // Copy-to-clipboard for the letter
+  document.getElementById('copy-btn')?.addEventListener('click', async () => {
+    const txt = document.getElementById('letter-text').innerText;
+    try {
+      await navigator.clipboard.writeText(txt);
+      const b = document.getElementById('copy-btn');
+      const o = b.textContent;
+      b.textContent = 'Copied ✓';
+      setTimeout(() => (b.textContent = o), 1800);
+    } catch {
+      alert('Copy failed — select the text manually.');
+    }
+  });
+
+  // TOC scroll-spy
+  const links = document.querySelectorAll('.toc a');
+  const targets = [...links].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(l => l.classList.toggle('active',
+        l.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  targets.forEach(t => io.observe(t));
+</script>
+
+</body>
+</html>
